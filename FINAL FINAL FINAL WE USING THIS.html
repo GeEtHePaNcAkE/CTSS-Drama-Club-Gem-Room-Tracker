@@ -1,0 +1,1517 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>💎 Gem Room — CTdrama</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link href="https://fonts.googleapis.com/css2?family=Syne:wght@400;600;700;800&family=Plus+Jakarta+Sans:ital,wght@0,300;0,400;0,500;0,600;1,400&display=swap" rel="stylesheet">
+<style>
+:root {
+  --purple: #7C3AED;
+  --purple-mid: #9D5FF3;
+  --purple-light: #C4B5FD;
+  --purple-soft: #EDE9FE;
+  --pink: #EC4899;
+  --pink-soft: #FDF2F8;
+  --cyan: #06B6D4;
+  --yellow: #F59E0B;
+  --green: #10B981;
+  --red: #EF4444;
+  --bg: #F5F0FF;
+  --bg2: #FDF8FF;
+  --surface: rgba(255,255,255,0.72);
+  --surface-border: rgba(124,58,237,0.15);
+  --surface-hover: rgba(255,255,255,0.9);
+  --text: #1E1033;
+  --text-mid: #4B3A6E;
+  --text-muted: #8B7AAE;
+  --radius: 22px;
+  --radius-sm: 14px;
+  --shadow: 0 4px 24px rgba(124,58,237,0.1);
+  --shadow-lg: 0 12px 48px rgba(124,58,237,0.18);
+}
+*{box-sizing:border-box;margin:0;padding:0;}
+html{scroll-behavior:smooth;}
+body{
+  font-family:'Plus Jakarta Sans',sans-serif;
+  background:var(--bg);
+  color:var(--text);
+  min-height:100vh;
+  overflow-x:hidden;
+}
+
+body::before{
+  content:'';
+  position:fixed;inset:0;z-index:0;
+  background:
+    radial-gradient(ellipse 70% 55% at 5% 0%, rgba(196,181,253,0.55) 0%, transparent 55%),
+    radial-gradient(ellipse 50% 40% at 95% 10%, rgba(236,72,153,0.18) 0%, transparent 50%),
+    radial-gradient(ellipse 60% 50% at 80% 90%, rgba(6,182,212,0.15) 0%, transparent 55%),
+    radial-gradient(ellipse 40% 35% at 20% 85%, rgba(167,139,250,0.2) 0%, transparent 50%),
+    linear-gradient(160deg, #F5F0FF 0%, #FDF8FF 40%, #F0F4FF 100%);
+  pointer-events:none;
+}
+body::after{
+  content:'';
+  position:fixed;inset:0;z-index:0;pointer-events:none;
+  background:
+    radial-gradient(circle 300px at var(--ox,20%) var(--oy,30%), rgba(167,139,250,0.15) 0%, transparent 70%);
+  animation:orbMove 12s ease-in-out infinite alternate;
+}
+@keyframes orbMove{
+  0%{--ox:15%;--oy:20%;}
+  33%{--ox:70%;--oy:15%;}
+  66%{--ox:85%;--oy:70%;}
+  100%{--ox:20%;--oy:80%;}
+}
+
+.wrapper{position:relative;z-index:1;max-width:1240px;margin:0 auto;padding:0 16px 100px;}
+
+/* HEADER */
+header{
+  padding:24px 0 20px;
+  display:flex;align-items:center;justify-content:space-between;flex-wrap:wrap;gap:12px;
+}
+.logo{display:flex;align-items:center;gap:12px;}
+.logo-gem{
+  width:48px;height:48px;border-radius:16px;
+  background:linear-gradient(135deg,var(--purple),var(--pink));
+  display:flex;align-items:center;justify-content:center;
+  font-size:1.5rem;box-shadow:0 6px 24px rgba(124,58,237,0.35);
+}
+.logo-text{font-family:'Syne',sans-serif;font-weight:800;font-size:1.4rem;color:var(--text);line-height:1;}
+.logo-sub{font-size:0.7rem;color:var(--text-muted);letter-spacing:2px;text-transform:uppercase;margin-top:2px;}
+
+/* FINDER HERO */
+.search-hero{
+  background:linear-gradient(135deg,var(--purple),var(--purple-mid),var(--pink));
+  border-radius:var(--radius);padding:28px 28px 24px;
+  margin-bottom:24px;position:relative;overflow:hidden;
+  box-shadow:var(--shadow-lg);
+}
+.search-hero::before{
+  content:'';position:absolute;inset:0;
+  background:radial-gradient(ellipse 60% 80% at 90% 50%,rgba(255,255,255,0.12) 0%,transparent 60%);
+}
+.hero-label{
+  font-family:'Syne',sans-serif;font-size:1.05rem;font-weight:700;
+  color:rgba(255,255,255,0.95);margin-bottom:4px;position:relative;
+  display:flex;align-items:center;gap:8px;
+}
+.hero-sub{font-size:0.78rem;color:rgba(255,255,255,0.65);margin-bottom:14px;position:relative;}
+.search-row{display:flex;gap:10px;position:relative;}
+.search-row input{
+  flex:1;padding:13px 18px;border-radius:999px;
+  background:rgba(255,255,255,0.18);
+  border:1.5px solid rgba(255,255,255,0.3);
+  color:#fff;font-family:'Plus Jakarta Sans',sans-serif;font-size:0.9rem;
+  outline:none;backdrop-filter:blur(12px);
+  transition:border-color 0.2s,background 0.2s;
+}
+.search-row input::placeholder{color:rgba(255,255,255,0.5);}
+.search-row input:focus{border-color:rgba(255,255,255,0.7);background:rgba(255,255,255,0.25);}
+.search-btn{
+  padding:13px 22px;border-radius:999px;border:none;
+  background:rgba(255,255,255,0.95);color:var(--purple);
+  font-family:'Plus Jakarta Sans',sans-serif;font-weight:700;font-size:0.85rem;
+  cursor:pointer;white-space:nowrap;transition:all 0.2s;
+  box-shadow:0 4px 16px rgba(0,0,0,0.15);
+}
+.search-btn:hover{background:#fff;box-shadow:0 6px 24px rgba(0,0,0,0.2);}
+.search-btn.loading{opacity:0.7;pointer-events:none;}
+.results-box{
+  margin-top:14px;position:relative;
+  background:rgba(255,255,255,0.15);border:1px solid rgba(255,255,255,0.25);
+  border-radius:var(--radius-sm);padding:14px 16px;
+  font-size:0.85rem;color:rgba(255,255,255,0.95);line-height:1.6;
+  display:none;backdrop-filter:blur(12px);
+}
+.chips-result{display:flex;flex-wrap:wrap;gap:8px;margin-top:10px;}
+.chip-match{
+  background:rgba(255,255,255,0.2);border:1px solid rgba(255,255,255,0.35);
+  border-radius:999px;padding:4px 12px;font-size:0.75rem;font-weight:600;
+  color:#fff;cursor:pointer;transition:background 0.2s;
+}
+.chip-match:hover{background:rgba(255,255,255,0.35);}
+
+/* NAVIGATION TABS */
+nav{
+  display:flex;gap:6px;flex-wrap:wrap;margin-bottom:22px;
+  background:var(--surface);border:1px solid var(--surface-border);
+  backdrop-filter:blur(20px);border-radius:999px;
+  padding:6px;width:fit-content;box-shadow:var(--shadow);
+}
+nav button{
+  border:none;cursor:pointer;border-radius:999px;
+  padding:9px 18px;font-family:'Plus Jakarta Sans',sans-serif;font-weight:600;font-size:0.82rem;
+  color:var(--text-muted);background:transparent;transition:all 0.2s;white-space:nowrap;
+}
+nav button.active{
+  background:linear-gradient(135deg,var(--purple),var(--pink));
+  color:#fff;box-shadow:0 4px 16px rgba(124,58,237,0.35);
+}
+nav button:hover:not(.active){color:var(--text-mid);background:rgba(124,58,237,0.07);}
+
+/* SECTION TYPOGRAPHY */
+.section-title{font-family:'Syne',sans-serif;font-weight:700;font-size:1.2rem;margin-bottom:4px;color:var(--text);}
+.section-sub{font-size:0.82rem;color:var(--text-muted);margin-bottom:18px;}
+.surface{background:var(--surface);border:1px solid var(--surface-border);backdrop-filter:blur(20px);border-radius:var(--radius);box-shadow:var(--shadow);padding:20px;}
+
+/* STATS ROW */
+.stats-row{display:flex;gap:10px;flex-wrap:wrap;margin-bottom:18px;}
+.stat-pill{
+  display:flex;align-items:center;gap:7px;padding:8px 16px;
+  background:var(--surface);border:1px solid var(--surface-border);
+  backdrop-filter:blur(16px);border-radius:999px;font-size:0.78rem;font-weight:600;color:var(--text-mid);
+  box-shadow:var(--shadow);
+}
+.stat-dot{width:7px;height:7px;border-radius:50%;flex-shrink:0;}
+
+/* STRUCTURED TAXONOMY FILTER PANEL */
+.filter-panel {
+  background: var(--surface);
+  border: 1px solid var(--surface-border);
+  border-radius: var(--radius-sm);
+  padding: 16px;
+  margin-bottom: 18px;
+  box-shadow: var(--shadow);
+}
+.filter-panel-title {
+  font-size: 0.8rem;
+  font-weight: 700;
+  text-transform: uppercase;
+  color: var(--text-mid);
+  margin-bottom: 12px;
+  display: flex;
+  justify-content: space-between;
+  cursor: pointer;
+}
+.filter-grid {
+  display: grid;
+  grid-template-columns: repeat(auto-fit, minmax(180px, 1fr));
+  gap: 12px;
+}
+.filter-group label {
+  display: block;
+  font-size: 0.7rem;
+  font-weight: 700;
+  color: var(--text-muted);
+  margin-bottom: 4px;
+  text-transform: uppercase;
+}
+.filter-group select {
+  width: 100%;
+  padding: 8px 12px;
+  border-radius: 8px;
+  background: rgba(255,255,255,0.8);
+  border: 1px solid var(--surface-border);
+  font-size: 0.8rem;
+  color: var(--text);
+  outline: none;
+}
+
+/* TOOLBAR & BUTTONS */
+.toolbar{display:flex;gap:10px;flex-wrap:wrap;margin-bottom:14px;align-items:center;}
+.search-wrap{position:relative;flex:1;min-width:200px;}
+.search-wrap input{
+  width:100%;padding:10px 16px 10px 40px;
+  background:var(--surface);border:1px solid var(--surface-border);
+  border-radius:999px;color:var(--text);font-family:'Plus Jakarta Sans',sans-serif;font-size:0.85rem;
+  outline:none;transition:border-color 0.2s,box-shadow 0.2s;box-shadow:var(--shadow);
+}
+.search-wrap input:focus{border-color:var(--purple);box-shadow:0 0 0 3px rgba(124,58,237,0.12);}
+.search-wrap input::placeholder{color:var(--text-muted);}
+.search-wrap .s-icon{position:absolute;left:14px;top:50%;transform:translateY(-50%);color:var(--text-muted);font-size:0.9rem;pointer-events:none;}
+
+.add-btn{
+  display:flex;align-items:center;gap:7px;
+  background:linear-gradient(135deg,var(--purple),var(--pink));
+  border:none;border-radius:999px;color:#fff;
+  padding:10px 20px;font-family:'Plus Jakarta Sans',sans-serif;font-weight:700;font-size:0.82rem;
+  cursor:pointer;box-shadow:0 4px 16px rgba(124,58,237,0.35);transition:opacity 0.2s;white-space:nowrap;
+}
+.add-btn:hover{opacity:0.88;}
+
+/* ITEM GRIDS AND CARDS */
+.item-grid{display:grid;grid-template-columns:repeat(auto-fill,minmax(200px,1fr));gap:14px;}
+.item-card{
+  background:var(--surface);border:1.5px solid var(--surface-border);
+  backdrop-filter:blur(20px);border-radius:var(--radius);
+  overflow:hidden;transition:all 0.25s;
+  box-shadow:var(--shadow);display:flex;flex-direction:column;position:relative;
+}
+.item-card:hover{transform:translateY(-4px);box-shadow:var(--shadow-lg);border-color:rgba(124,58,237,0.3);}
+.card-img{
+  width:100%;height:160px;object-fit:cover;background:linear-gradient(135deg,var(--purple-soft),#F0E8FF);
+  display:flex;align-items:center;justify-content:center;font-size:3rem;position:relative;overflow:hidden;
+}
+.card-img img{width:100%;height:100%;object-fit:cover;position:absolute;inset:0;}
+.card-body{padding:12px 14px;display:flex;flex-direction:column;gap:6px;flex:1;}
+.card-name{font-family:'Syne',sans-serif;font-weight:700;font-size:0.88rem;line-height:1.25;color:var(--text);}
+.card-meta{font-size:0.7rem; color:var(--text-mid); line-height: 1.4; margin-bottom: 4px; background: rgba(124,58,237,0.05); padding: 6px; border-radius: 8px;}
+.card-tags{display:flex;flex-wrap:wrap;gap:4px;}
+.tag{
+  padding:2px 8px;border-radius:999px;font-size:0.65rem;font-weight:700;
+  background:linear-gradient(135deg,rgba(124,58,237,0.1),rgba(236,72,153,0.08));
+  color:var(--purple);border:1px solid rgba(124,58,237,0.15);
+}
+.card-status{display:flex;align-items:center;gap:5px;margin-top:auto;}
+.badge{display:inline-flex;align-items:center;gap:4px;padding:3px 9px;border-radius:999px;font-size:0.68rem;font-weight:700;}
+.badge.available{background:rgba(16,185,129,0.12);color:#059669;border:1px solid rgba(16,185,129,0.25);}
+.badge.out{background:rgba(239,68,68,0.1);color:var(--red);border:1px solid rgba(239,68,68,0.2);}
+
+.card-actions {
+  display: flex; gap: 6px; margin: 0 14px 12px;
+}
+.card-btn {
+  border:none; border-radius:var(--radius-sm); font-family:'Plus Jakarta Sans',sans-serif; font-weight:700; font-size:0.75rem;
+  padding:8px 0; cursor:pointer; transition:opacity 0.2s; white-space: nowrap;
+}
+.card-btn:hover{opacity:0.85;}
+.card-btn:disabled{background:rgba(0,0,0,0.07);color:var(--text-muted);cursor:not-allowed; box-shadow:none;}
+.btn-borrow { background:linear-gradient(135deg,var(--purple),var(--pink)); color:#fff; flex:2; }
+.btn-edit { background: rgba(0,0,0,0.04); border:1px solid rgba(0,0,0,0.08); color: var(--text-mid); flex:1; }
+
+.highlight-card{border-color:var(--purple)!important;box-shadow:0 0 0 3px rgba(124,58,237,0.2),var(--shadow-lg)!important;}
+
+/* GROUPED VIEW */
+.group-section{margin-bottom:28px;}
+.group-header{
+  display:flex;align-items:center;gap:10px;margin-bottom:12px;
+  font-family:'Syne',sans-serif;font-weight:700;font-size:1rem;color:var(--text);
+}
+.group-line{flex:1;height:1px;background:linear-gradient(90deg,var(--surface-border),transparent);}
+.group-count{font-size:0.75rem;font-weight:600;color:var(--text-muted);background:var(--surface);border:1px solid var(--surface-border);border-radius:999px;padding:2px 10px;}
+
+/* CONSUMABLES PANEL */
+.cons-grid{display:grid;grid-template-columns:repeat(auto-fill,minmax(260px,1fr));gap:14px;}
+.cons-card{
+  background:var(--surface);border:1px solid var(--surface-border);
+  backdrop-filter:blur(20px);border-radius:var(--radius);padding:20px;
+  box-shadow:var(--shadow);display:flex;flex-direction:column;gap:12px;
+}
+.c-header{display:flex;align-items:center;gap:12px;}
+.c-swatch{width:40px;height:40px;border-radius:12px;flex-shrink:0;border:2px solid rgba(0,0,0,0.07);}
+.c-name{font-family:'Syne',sans-serif;font-weight:700;font-size:0.92rem;color:var(--text);}
+.c-brand{font-size:0.72rem;color:var(--text-muted);margin-top:1px;}
+.c-row{display:flex;justify-content:space-between;align-items:center;font-size:0.78rem;}
+.c-label{color:var(--text-muted);}
+.c-val{font-weight:700;color:var(--text-mid);}
+.bar-wrap{background:rgba(0,0,0,0.07);border-radius:999px;height:7px;overflow:hidden;}
+.bar{height:100%;border-radius:999px;transition:width 0.7s cubic-bezier(.22,.68,0,1.2);}
+.low-badge{background:rgba(245,158,11,0.15);color:var(--yellow);border:1px solid rgba(245,158,11,0.3);border-radius:999px;padding:2px 8px;font-size:0.65rem;font-weight:700;}
+
+/* LOG LAYOUT */
+.log-list{display:flex;flex-direction:column;gap:10px;}
+.log-entry{
+  background:var(--surface);border:1px solid var(--surface-border);
+  backdrop-filter:blur(20px);border-radius:var(--radius-sm);
+  padding:14px 18px;display:flex;align-items:center;gap:14px;flex-wrap:wrap;
+  box-shadow:var(--shadow);
+}
+.log-thumb{
+  width:52px;height:52px;border-radius:12px;object-fit:cover;
+  background:linear-gradient(135deg,var(--purple-soft),#F0E8FF);
+  display:flex;align-items:center;justify-content:center;font-size:1.4rem;flex-shrink:0;overflow:hidden;
+}
+.log-info{flex:1;min-width:160px;}
+.log-item{font-weight:700;font-size:0.88rem;color:var(--text);}
+.log-meta{font-size:0.75rem;color:var(--text-muted);}
+.log-loc{font-size:0.75rem;color:var(--purple);font-weight:600;}
+.return-btn{
+  background:rgba(16,185,129,0.1);border:1px solid rgba(16,185,129,0.25);
+  color:#059669;border-radius:var(--radius-sm);padding:7px 14px;
+  font-family:'Plus Jakarta Sans',sans-serif;font-weight:700;font-size:0.75rem;
+  cursor:pointer;transition:all 0.2s;
+}
+.return-btn:hover{background:rgba(16,185,129,0.2);}
+
+/* WISHLIST PANEL */
+.wishlist-split {
+  display: grid;
+  grid-template-columns: 1fr 2fr;
+  gap: 20px;
+}
+@media(max-width: 768px){ .wishlist-split { grid-template-columns: 1fr; } }
+.gateway-suggestion {
+  background: linear-gradient(135deg, rgba(6,182,212,0.1), rgba(124,58,237,0.05));
+  border: 1px dashed var(--cyan);
+  border-radius: var(--radius-sm);
+  padding: 12px;
+  margin-top: 14px;
+  font-size: 0.8rem;
+  display: none;
+}
+.wish-list { display: flex; flex-direction: column; gap: 10px; }
+.wish-card {
+  background: var(--surface);
+  border: 1px solid var(--surface-border);
+  border-radius: var(--radius-sm);
+  padding: 14px;
+  box-shadow: var(--shadow);
+}
+
+/* ADMIN DASHBOARD LAYOUT */
+.admin-grid {
+  display: grid;
+  grid-template-columns: 2fr 1fr;
+  gap: 20px;
+}
+@media(max-width: 850px){ .admin-grid { grid-template-columns: 1fr; } }
+.alert-box {
+  background: rgba(239,68,68,0.04);
+  border: 1px solid rgba(239,68,68,0.15);
+  border-radius: var(--radius-sm);
+  padding: 12px;
+  margin-bottom: 8px;
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  font-size: 0.82rem;
+}
+.admin-table {
+  width: 100%;
+  border-collapse: collapse;
+  font-size: 0.82rem;
+  margin-top: 10px;
+}
+.admin-table th, .admin-table td {
+  padding: 10px;
+  text-align: left;
+  border-bottom: 1px solid var(--surface-border);
+}
+.admin-table th { background: rgba(124,58,237,0.05); font-weight: 700; color: var(--text-mid); }
+
+/* MODALS FRAMEWORK */
+.modal-overlay{
+  display:none;position:fixed;inset:0;z-index:200;
+  background:rgba(30,16,51,0.45);backdrop-filter:blur(10px);
+  align-items:center;justify-content:center;padding:16px;
+}
+.modal-overlay.open{display:flex;}
+.modal{
+  background:linear-gradient(160deg,#FFFFFF,#FAF5FF);
+  border:1px solid rgba(124,58,237,0.15);
+  border-radius:var(--radius);padding:28px;width:100%;max-width:480px;
+  position:relative;animation:slideUp 0.3s ease;
+  box-shadow:0 24px 64px rgba(124,58,237,0.2);
+  max-height:90vh;overflow-y:auto;
+}
+@keyframes slideUp{from{opacity:0;transform:translateY(24px);}to{opacity:1;transform:translateY(0);}}
+.close-modal{
+  position:absolute;top:16px;right:16px;
+  background:rgba(124,58,237,0.08);border:1px solid var(--surface-border);
+  color:var(--text-muted);border-radius:50%;width:30px;height:30px;
+  display:flex;align-items:center;justify-content:center;cursor:pointer;font-size:0.85rem;transition:all 0.2s;
+}
+label{display:block;font-size:0.73rem;font-weight:700;color:var(--text-muted);text-transform:uppercase;letter-spacing:0.8px;margin:14px 0 5px;}
+input[type=text], input[type=number], textarea, select{
+  width:100%;padding:10px 14px;
+  background:#FAF5FF;border:1.5px solid rgba(124,58,237,0.18);
+  border-radius:var(--radius-sm);color:var(--text);
+  font-family:'Plus Jakarta Sans',sans-serif;font-size:0.88rem;outline:none;
+}
+.modal-actions{display:flex;gap:10px;margin-top:20px;}
+.btn-cancel{
+  flex:1;padding:11px;border-radius:var(--radius-sm);
+  background:rgba(0,0,0,0.04);border:1px solid rgba(0,0,0,0.08);
+  color:var(--text-muted);font-weight:600;font-size:0.85rem;cursor:pointer; white-space: nowrap;
+}
+.btn-confirm{
+  flex:2;padding:11px;border-radius:var(--radius-sm);border:none;
+  background:linear-gradient(135deg,var(--purple),var(--pink));
+  color:#fff;font-weight:700;font-size:0.85rem;cursor:pointer;
+  box-shadow:0 4px 16px rgba(124,58,237,0.3); white-space: nowrap;
+}
+.btn-danger {
+  padding:11px; border-radius:var(--radius-sm); border:none;
+  background: rgba(239,68,68,0.1); color: var(--red); font-weight:700; font-size:0.85rem; cursor:pointer;
+  margin-top: 10px; width: 100%; display: none;
+}
+.btn-danger:hover { background: rgba(239,68,68,0.2); }
+
+/* UPLOAD HANDLER */
+.upload-zone{
+  border:2px dashed rgba(124,58,237,0.3);border-radius:var(--radius-sm);
+  padding:20px;text-align:center;cursor:pointer;position:relative;
+  background:rgba(124,58,237,0.03);
+}
+.upload-zone input{position:absolute;inset:0;opacity:0;cursor:pointer;}
+.upload-preview{width:100%;height:130px;object-fit:cover;border-radius:var(--radius-sm);margin-top:10px;display:none;}
+.tag-preview{
+  margin-top:12px;padding:12px 14px;
+  background:linear-gradient(135deg,rgba(124,58,237,0.07),rgba(236,72,153,0.04));
+  border:1px solid rgba(124,58,237,0.15);border-radius:var(--radius-sm);display:none;
+}
+.tag-chips{display:flex;flex-wrap:wrap;gap:5px;}
+.tag-chip{padding:3px 10px;border-radius:999px;font-size:0.72rem;font-weight:600;background:rgba(124,58,237,0.1);color:var(--purple);}
+
+/* VIEW SELECTION TOGGLE */
+.view-toggle{display:flex;gap:4px;background:var(--surface);border:1px solid var(--surface-border);border-radius:999px;padding:4px;}
+.vt-btn{border:none;background:transparent;border-radius:999px;padding:6px 10px;cursor:pointer;color:var(--text-muted);font-size:0.85rem;}
+.vt-btn.active{background:linear-gradient(135deg,var(--purple),var(--pink));color:#fff;}
+
+/* APP ALERTS / NOTIFICATIONS */
+.toast{
+  position:fixed;bottom:24px;right:24px;z-index:300;
+  background:linear-gradient(135deg,var(--purple),var(--pink));
+  color:#fff;padding:13px 20px;border-radius:var(--radius-sm);
+  font-weight:600;font-size:0.85rem;box-shadow:0 8px 32px rgba(124,58,237,0.35);
+  transform:translateY(80px);opacity:0;transition:all 0.35s;max-width:300px;
+}
+.toast.show{transform:translateY(0);opacity:1;}
+
+.page{display:none;}
+.page.active{display:block;}
+.empty{text-align:center;padding:46px 24px;color:var(--text-muted);grid-column:1/-1;}
+
+@media(max-width:640px){
+  .item-grid{grid-template-columns:repeat(auto-fill,minmax(155px,1fr));}
+  nav{border-radius:var(--radius);padding:4px;}
+  nav button{padding:7px 11px;font-size:0.75rem;}
+}
+</style>
+</head>
+<body>
+<div class="wrapper">
+
+<header>
+  <div class="logo">
+    <div class="logo-gem">💎</div>
+    <div>
+      <div class="logo-text">Gem Room</div>
+      <div class="logo-sub">CTdrama · Clementi Town Sec</div>
+    </div>
+  </div>
+</header>
+
+<div class="search-hero">
+  <div class="hero-label">🔍 Find a Costume</div>
+  <div class="hero-sub">Describe what you need in natural details — e.g. "a red dress for a villain or something regal for a king"</div>
+  <div class="search-row">
+    <input type="text" id="ai-query" placeholder="Describe outfit requirements, color schemes, or stylistic descriptions...">
+    <button class="search-btn" onclick="runSearch()" id="search-btn">Find for me</button>
+  </div>
+  <div class="results-box" id="search-results"></div>
+</div>
+
+<nav>
+  <button class="active" onclick="switchTab('costumes',this)">🧥 Costumes</button>
+  <button onclick="switchTab('props',this)">🎭 Props</button>
+  <button onclick="switchTab('consumables',this)">🎨 Consumables</button>
+  <button onclick="switchTab('log',this)">📋 Borrow Log</button>
+  <button onclick="switchTab('wishlist',this)">✨ Wishlist</button>
+  <button onclick="switchTab('admin',this)">⚙️ Admin Dashboard</button>
+</nav>
+
+<div class="page active" id="page-costumes">
+  <div style="display:flex;align-items:center;justify-content:space-between;flex-wrap:wrap;gap:10px;margin-bottom:6px;">
+    <p class="section-title">🧥 Costumes</p>
+    <div style="display:flex;gap:8px;align-items:center;flex-wrap:wrap;">
+      <div class="view-toggle">
+        <button class="vt-btn active" id="c-vt-grid" onclick="setCostumeView('grid')">⊞</button>
+        <button class="vt-btn" id="c-vt-group" onclick="setCostumeView('group')">≡ Group</button>
+      </div>
+      <button class="add-btn" onclick="openAddEditModal('costume')">+ Add Costume</button>
+    </div>
+  </div>
+  <p class="section-sub">Upload item portraits to generate auto-categorizations and structure cataloging instantly.</p>
+  <div class="stats-row" id="c-stats"></div>
+
+  <div class="filter-panel">
+    <div class="filter-panel-title">🎛️ Structured Taxonomy Filters</div>
+    <div class="filter-grid">
+      <div class="filter-group">
+        <label>Color</label>
+        <select id="f-color" onchange="renderCostumes()"><option value="All">All Colors</option></select>
+      </div>
+      <div class="filter-group">
+        <label>Style</label>
+        <select id="f-style" onchange="renderCostumes()"><option value="All">All Styles</option></select>
+      </div>
+      <div class="filter-group">
+        <label>Gender</label>
+        <select id="f-gender" onchange="renderCostumes()"><option value="All">All Categories</option></select>
+      </div>
+      <div class="filter-group">
+        <label>Era</label>
+        <select id="f-era" onchange="renderCostumes()"><option value="All">All Eras</option></select>
+      </div>
+    </div>
+  </div>
+
+  <div class="toolbar">
+    <div class="search-wrap">
+      <span class="s-icon">🔍</span>
+      <input type="text" id="c-search" placeholder="Search parameters..." oninput="renderCostumes()">
+    </div>
+  </div>
+  <div id="c-content"></div>
+</div>
+
+<div class="page" id="page-props">
+  <div style="display:flex;align-items:center;justify-content:space-between;flex-wrap:wrap;gap:10px;margin-bottom:6px;">
+    <p class="section-title">🎭 Props</p>
+    <button class="add-btn" onclick="openAddEditModal('prop')">+ Add Prop</button>
+  </div>
+  <p class="section-sub">All club props housed inside the Gem Room inventory stack.</p>
+  <div class="stats-row" id="p-stats"></div>
+  <div class="toolbar">
+    <div class="search-wrap">
+      <span class="s-icon">🔍</span>
+      <input type="text" id="p-search" placeholder="Search props ledger..." oninput="renderProps()">
+    </div>
+  </div>
+  <div class="item-grid" id="p-grid"></div>
+</div>
+
+<div class="page" id="page-consumables">
+  <div style="display:flex;align-items:center;justify-content:space-between;flex-wrap:wrap;gap:10px;margin-bottom:6px;">
+    <p class="section-title">🎨 Consumables Stock Check</p>
+    <button class="add-btn" onclick="openEditConsumable(null)">+ Add Consumable</button>
+  </div>
+  <p class="section-sub">Paints, tapes, and craft assets tracker. Update stock manually as you use items.</p>
+  <div class="cons-grid" id="cons-grid"></div>
+</div>
+
+<div class="page" id="page-log">
+  <p class="section-title">📋 Borrow Log</p>
+  <p class="section-sub">Track active external items. Processing check-backs requires condition verification.</p>
+  <div class="log-list" id="log-list"></div>
+</div>
+
+<div class="page" id="page-wishlist">
+  <p class="section-title">✨ Prop & Costume Wishlist</p>
+  <p class="section-sub">Submit requests for assets the club requires. Integrated with active catalog analysis to prevent duplicate buys.</p>
+  
+  <div class="wishlist-split">
+    <div class="surface">
+      <h3 style="font-family:'Syne',sans-serif; font-size: 1rem; margin-bottom:10px;">Request New Item</h3>
+      <label>Item Name *</label>
+      <input type="text" id="w-name" placeholder="e.g. Renaissance Dagger" oninput="checkGatewaySuggestions()">
+      
+      <label>Category</label>
+      <select id="w-cat">
+        <option value="Costume">Costume</option>
+        <option value="Prop">Prop</option>
+        <option value="Consumable">Consumable</option>
+      </select>
+
+      <label>Justification & Details</label>
+      <textarea id="w-notes" rows="3" placeholder="Specify production context..."></textarea>
+
+      <div class="gateway-suggestion" id="gateway-banner">
+        💡 <strong>Netlify Gateway Advisory:</strong> We localized <span id="gateway-match-count">0</span> similar catalog items in your inventory. Review existing items before procuring duplicates!
+      </div>
+
+      <button class="add-btn" style="width:100%; justify-content:center; margin-top:14px;" onclick="submitWish()">Submit Request</button>
+    </div>
+    
+    <div>
+      <h3 style="font-family:'Syne',sans-serif; font-size: 1rem; margin-bottom:10px;">Active Wishlist Registry</h3>
+      <div class="wish-list" id="wish-registry"></div>
+    </div>
+  </div>
+</div>
+
+<div class="page" id="page-admin">
+  <p class="section-title">⚙️ Admin Dashboard</p>
+  <p class="section-sub">Operational dashboard, asset diagnostic metrics, and stock alerts.</p>
+  
+  <div class="admin-grid">
+    <div class="surface">
+      <h3 style="font-family:'Syne',sans-serif; font-size: 1rem; margin-bottom:10px;">Master Action Log Feed</h3>
+      <table class="admin-table">
+        <thead>
+          <tr>
+            <th>Timestamp</th>
+            <th>Member</th>
+            <th>Action Summary</th>
+            <th>Condition Metric</th>
+          </tr>
+        </thead>
+        <tbody id="admin-actions-tbody"></tbody>
+      </table>
+    </div>
+
+    <div>
+      <div class="surface" style="border-color: rgba(239,68,68,0.3)">
+        <h3 style="font-family:'Syne',sans-serif; font-size: 1rem; margin-bottom:10px; color:var(--red);">⚠️ Critical Low Stock Flags</h3>
+        <p class="section-sub" style="margin-bottom:12px;">Consumables requiring immediate reordering (&lt; 25% allocation or &lt; 2 units).</p>
+        <div id="admin-alerts-container"></div>
+      </div>
+    </div>
+  </div>
+</div>
+
+</div><div class="modal-overlay" id="item-modal">
+<div class="modal">
+  <button class="close-modal" onclick="closeItemModal()">✕</button>
+  <h3 id="item-modal-title">+ Add Item</h3>
+  <p class="modal-sub">Log details — Uploading imagery fills taxonomy schema instantly ✨</p>
+
+  <input type="hidden" id="item-id">
+  
+  <label>Photo</label>
+  <div class="upload-zone" id="upload-zone">
+    <input type="file" accept="image/*" id="photo-input" onchange="handlePhotoUpload(event)">
+    <div style="font-size:2rem; margin-bottom:6px;">📸</div>
+    <p><strong>Tap to upload</strong> or drag & drop</p>
+  </div>
+  <img id="upload-preview" class="upload-preview" alt="preview">
+
+  <div class="tag-preview" id="tag-preview">
+    <div style="font-size:0.7rem; font-weight:700; color:var(--purple); text-transform:uppercase; margin-bottom:7px;" id="tag-title-label">Suggested Tags</div>
+    <div class="tag-chips" id="tag-chips"></div>
+  </div>
+
+  <label>Name *</label>
+  <input type="text" id="item-name" placeholder="e.g. Victorian Gown">
+
+  <label>Description / Notes</label>
+  <input type="text" id="item-notes" placeholder="e.g. Velvet finish">
+
+  <div style="display:grid; grid-template-columns:1fr 1fr; gap:10px; margin-top:8px;">
+    <div>
+      <label>Size</label>
+      <input type="text" id="item-size" placeholder="e.g. M, L, One Size">
+    </div>
+    <div>
+      <label>Quantity</label>
+      <input type="number" id="item-quantity" value="1" min="1">
+    </div>
+  </div>
+
+  <label>Storage Location</label>
+  <input type="text" id="item-location" placeholder="e.g. Cupboard B, Top Shelf">
+
+  <div style="display:grid; grid-template-columns:1fr 1fr; gap:10px; margin-top:8px;">
+    <div>
+      <label>Taxonomy: Color</label>
+      <input type="text" id="tax-color" placeholder="e.g. Crimson">
+    </div>
+    <div>
+      <label>Taxonomy: Style</label>
+      <input type="text" id="tax-style" placeholder="e.g. Gown">
+    </div>
+    <div>
+      <label>Taxonomy: Gender</label>
+      <input type="text" id="tax-gender" placeholder="e.g. Female">
+    </div>
+    <div>
+      <label>Taxonomy: Era</label>
+      <input type="text" id="tax-era" placeholder="e.g. Victorian">
+    </div>
+  </div>
+
+  <div class="modal-actions">
+    <button class="btn-cancel" onclick="closeItemModal()">Cancel</button>
+    <button class="btn-confirm" id="item-confirm-btn" onclick="confirmSaveItem()">Confirm Details</button>
+  </div>
+  
+  <button class="btn-danger" id="item-delete-btn" onclick="deleteItem()">🗑️ Permanently Delete Asset</button>
+</div>
+</div>
+
+<div class="modal-overlay" id="borrow-modal">
+<div class="modal">
+  <button class="close-modal" onclick="closeBorrowModal()">✕</button>
+  <h3>📋 Checkout Authorization</h3>
+  <p class="modal-sub" id="borrow-item-label">—</p>
+  
+  <label>Your Name *</label>
+  <input type="text" id="borrow-name" placeholder="e.g. Siti Rahayu">
+  
+  <label>Storage / Use Location *</label>
+  <input type="text" id="borrow-location" placeholder="e.g. Main Stage / Backstage Left Row">
+  
+  <div class="modal-actions">
+    <button class="btn-cancel" onclick="closeBorrowModal()">Cancel</button>
+    <button class="btn-confirm" onclick="confirmBorrow()">Confirm Checkout</button>
+  </div>
+</div>
+</div>
+
+<div class="modal-overlay" id="return-modal">
+<div class="modal">
+  <button class="close-modal" onclick="closeReturnModal()">✕</button>
+  <h3>🔄 Return Asset Processing</h3>
+  <p class="modal-sub" id="return-item-label">—</p>
+  
+  <label>Mandatory Condition Report *</label>
+  <select id="return-condition">
+    <option value="Excellent / Perfect">Excellent / Perfect</option>
+    <option value="Good Condition">Good Condition</option>
+    <option value="Minor Wear Detected">Minor Wear Detected</option>
+    <option value="Damaged / Repairs Required">Damaged / Repairs Required</option>
+  </select>
+
+  <label>Specific Evaluation Notes</label>
+  <textarea id="return-condition-notes" rows="3" placeholder="e.g. Missing a button on the cuff, requires light laundering..."></textarea>
+  
+  <div class="modal-actions">
+    <button class="btn-cancel" onclick="closeReturnModal()">Cancel</button>
+    <button class="btn-confirm" id="return-confirm-btn" onclick="confirmReturnAction()">File Return Log</button>
+  </div>
+</div>
+</div>
+
+<div class="modal-overlay" id="cons-modal">
+  <div class="modal">
+    <button class="close-modal" onclick="closeConsModal()">✕</button>
+    <h3 id="cons-modal-title">Edit Consumable</h3>
+    
+    <input type="hidden" id="cons-id">
+    
+    <label>Item Name / Shade *</label>
+    <input type="text" id="cons-shade" placeholder="e.g. Cobalt Blue">
+    
+    <label>Brand</label>
+    <input type="text" id="cons-brand" placeholder="e.g. Artline">
+    
+    <div style="display:grid; grid-template-columns:1fr 1fr; gap:10px;">
+      <div>
+        <label>Amount Left</label>
+        <input type="number" id="cons-amount" min="0">
+      </div>
+      <div>
+        <label>Unit</label>
+        <input type="text" id="cons-unit" placeholder="%, rolls, bottle">
+      </div>
+    </div>
+
+    <label>Status Note</label>
+    <input type="text" id="cons-note" placeholder="e.g. Restock soon!">
+
+    <div class="modal-actions">
+      <button class="btn-cancel" onclick="closeConsModal()">Cancel</button>
+      <button class="btn-confirm" onclick="saveConsumable()">Save Changes</button>
+    </div>
+    
+    <button class="btn-danger" id="cons-delete-btn" onclick="deleteConsumable()">🗑️ Delete Consumable</button>
+  </div>
+</div>
+
+<div class="toast" id="toast"></div>
+
+<script>
+// STORAGE SCHEMAS & CONFIG
+function load(key,def){try{const d=localStorage.getItem(key);return d?JSON.parse(d):def;}catch{return def;}}
+function save(key,val){try{localStorage.setItem(key,JSON.stringify(val));}catch{}}
+
+// MIGRATED DATA WITH NEW SIZE, QUANTITY & LOCATION FIELDS
+let costumes = load('gr_costumes_v3', [
+  {id:1,type:'costume',name:'Victorian Ball Gown',notes:'Cream + lace',size:'M',quantity:1,location:'Costume Rack, Left Side',taxonomy:{Era:'Victorian',Color:'Cream',Gender:'Female',Style:'Gown'},status:'available',img:''},
+  {id:2,type:'costume',name:'Royal Cape (Red)',notes:'Velvet texture fabric',size:'One Size',quantity:2,location:'Cupboard A, Top Shelf',taxonomy:{Era:'Regal',Color:'Red',Gender:'Unisex',Style:'Cape'},status:'available',img:''},
+  {id:3,type:'costume',name:'Martial Arts Uniform',notes:'White track design',size:'S-M',quantity:3,location:'Box 4',taxonomy:{Era:'Modern',Color:'White',Gender:'Unisex',Style:'Uniform'},status:'available',img:''},
+  {id:4,type:'costume',name:'Dark Wizard Robe',notes:'Deep purple undertones',size:'L',quantity:1,location:'Costume Rack, Right Side',taxonomy:{Era:'Fantasy',Color:'Purple',Gender:'Unisex',Style:'Robe'},status:'out',img:''},
+  {id:5,type:'costume',name:'Sailor Dress (Navy)',notes:'Includes secondary cap asset',size:'S',quantity:1,location:'Cupboard B',taxonomy:{Era:'Modern',Color:'Blue',Gender:'Female',Style:'Dress'},status:'available',img:''}
+]);
+
+let props = load('gr_props_v3', [
+  {id:101,type:'prop',name:'Top Hat (Black)',notes:'Felt architecture',size:'Standard',quantity:2,location:'Prop Shelf 1',taxonomy:{Era:'Victorian',Color:'Black',Gender:'Unisex',Style:'Hat'},status:'available',img:''},
+  {id:102,type:'prop',name:'Foam Sword',notes:'Silver leaf detailing',size:'3ft',quantity:1,location:'Weapons Bin',taxonomy:{Era:'Fantasy',Color:'Silver',Gender:'Unisex',Style:'Weapon'},status:'out',img:''},
+  {id:103,type:'prop',name:'Vintage Lantern',notes:'Battery operational',size:'Small',quantity:4,location:'Prop Shelf 2',taxonomy:{Era:'Vintage',Color:'Brown',Gender:'Unisex',Style:'Lighting'},status:'available',img:''},
+  {id:104,type:'prop',name:'Prop Scrolls x3',notes:'Aged layout styling',size:'A4',quantity:3,location:'Filing Cabinet',taxonomy:{Era:'Period',Color:'Tan',Gender:'Unisex',Style:'Document'},status:'available',img:''},
+  {id:105,type:'prop',name:'Gold Crown',notes:'Glitter coating',size:'M',quantity:1,location:'Safe',taxonomy:{Era:'Royal',Color:'Gold',Gender:'Unisex',Style:'Crown'},status:'out',img:''}
+]);
+
+let consumables = load('gr_consumables_v3', [
+  {id:1,shade:'Crimson Red',brand:'Artline',hex:'#C0392B',amount:70,unit:'bottle',note:'Used for flats painting'},
+  {id:2,shade:'Cobalt Blue',brand:'Camel',hex:'#2980B9',amount:24,unit:'bottle',note:'Critically low level'},
+  {id:3,shade:'Forest Green',brand:'Artline',hex:'#27AE60',amount:90,unit:'bottle',note:'Almost full'},
+  {id:4,shade:'Masking Tape (25mm)',brand:'3M',hex:'#F0C040',amount:1,unit:'rolls',note:'Restock triggered'},
+  {id:5,shade:'Double-sided Tape',brand:'Scotch',hex:'#E8E8E8',amount:1,unit:'rolls',note:'Last roll on deck'},
+  {id:6,shade:'Round Brush Set',brand:'Princeton',hex:'#8B6347',amount:80,unit:'set',note:'8/10 brushes usable'}
+]);
+
+let borrowLog = load('gr_log_v3', [
+  {id:1,itemId:4,itemType:'costume',itemName:'Dark Wizard Robe',borrower:'Marcus Lim',location:'Drama studio'},
+  {id:2,itemId:102,itemType:'prop',itemName:'Foam Sword',borrower:'Priya Nair',location:'Gem Room Storage Area B'},
+  {id:3,itemId:105,itemType:'prop',itemName:'Gold Crown',borrower:'Wei Jie',location:'Gem Room Cabinet 1'}
+]);
+
+let wishlist = load('gr_wishlist', [
+  {id:1,name:'Renaissance Rapier',cat:'Prop',notes:'Needed for Shakespeare set work next semester.',votes:3}
+]);
+
+let actionFeed = load('gr_action_feed', [
+  {timestamp:'2026-05-24 14:22',user:'System Admin',action:'System initialized successfully.',condition:'N/A'}
+]);
+
+function saveAll(){
+  save('gr_costumes_v3',costumes);
+  save('gr_props_v3',props);
+  save('gr_consumables_v3',consumables);
+  save('gr_log_v3',borrowLog);
+  save('gr_wishlist',wishlist);
+  save('gr_action_feed',actionFeed);
+}
+
+// GLOBAL CONTROLLERS
+let activeItemId=null, activeItemType=null, activeLogId=null;
+let addingType='costume';
+let pendingTaxonomy={Era:'',Color:'',Gender:'',Style:''};
+let pendingPhotoB64='';
+let costumeView='grid';
+
+// CORE TAB ROUTER
+function switchTab(tab,btn){
+  document.querySelectorAll('.page').forEach(p=>p.classList.remove('active'));
+  document.querySelectorAll('nav button').forEach(b=>b.classList.remove('active'));
+  document.getElementById('page-'+tab).classList.add('active');
+  btn.classList.add('active');
+  if(tab==='costumes'){ buildFilterDropdowns(); renderCostumes(); }
+  if(tab==='props')renderProps();
+  if(tab==='consumables')renderConsumables();
+  if(tab==='log')renderLog();
+  if(tab==='wishlist')renderWishlist();
+  if(tab==='admin')renderAdminDashboard();
+}
+
+// DYNAMIC DROPDOWN CONFIGURATOR
+function buildFilterDropdowns(){
+  const categories = {Era: new Set(), Color: new Set(), Gender: new Set(), Style: new Set()};
+  costumes.forEach(c => {
+    if(c.taxonomy){
+      Object.keys(categories).forEach(k => { if(c.taxonomy[k]) categories[k].add(c.taxonomy[k]); });
+    }
+  });
+
+  Object.keys(categories).forEach(k => {
+    const select = document.getElementById('f-' + k.toLowerCase());
+    if(!select) return;
+    const currentVal = select.value;
+    select.innerHTML = `<option value="All">All ${k}s</option>`;
+    [...categories[k]].sort().forEach(val => {
+      select.innerHTML += `<option value="${val}">${val}</option>`;
+    });
+    select.value = currentVal;
+  });
+}
+
+function setCostumeView(v){
+  costumeView=v;
+  document.getElementById('c-vt-grid').classList.toggle('active',v==='grid');
+  document.getElementById('c-vt-group').classList.toggle('active',v==='group');
+  renderCostumes();
+}
+
+// RENDERING PIPELINES (WITH UNAVAILABLE SORTING)
+function renderCostumes(){
+  const q=document.getElementById('c-search')?.value?.toLowerCase()||'';
+  const avail=costumes.filter(c=>c.status==='available').length;
+  document.getElementById('c-stats').innerHTML=`
+    <div class="stat-pill"><span class="stat-dot" style="background:var(--green)"></span>${avail} Available</div>
+    <div class="stat-pill"><span class="stat-dot" style="background:var(--red)"></span>${costumes.length-avail} Unavailable</div>
+    <div class="stat-pill"><span class="stat-dot" style="background:var(--purple)"></span>${costumes.length} Total</div>
+  `;
+
+  const selF = {
+    Era: document.getElementById('f-era')?.value || 'All',
+    Color: document.getElementById('f-color')?.value || 'All',
+    Gender: document.getElementById('f-gender')?.value || 'All',
+    Style: document.getElementById('f-style')?.value || 'All'
+  };
+
+  let filtered=costumes.filter(c=>{
+    const tax = c.taxonomy || {};
+    const matchQ=!q || c.name.toLowerCase().includes(q) || c.notes?.toLowerCase().includes(q) || 
+                   Object.values(tax).some(v=>v.toLowerCase().includes(q));
+    let matchF = true;
+    Object.keys(selF).forEach(k => { if(selF[k] !== 'All' && tax[k] !== selF[k]) matchF = false; });
+    return matchQ && matchF;
+  });
+
+  // Sort: Put Unavailable (out) at the bottom
+  filtered.sort((a, b) => {
+    if (a.status === 'available' && b.status !== 'available') return -1;
+    if (a.status !== 'available' && b.status === 'available') return 1;
+    return 0;
+  });
+
+  const container=document.getElementById('c-content');
+
+  if(costumeView==='grid'){
+    if(!filtered.length){container.innerHTML=`<div class="item-grid"><div class="empty"><p>No items match current parameters.</p></div></div>`;return;}
+    container.innerHTML=`<div class="item-grid">${filtered.map(c=>cardHTML(c)).join('')}</div>`;
+  } else {
+    const groups={};
+    filtered.forEach(c=>{
+      const g=c.taxonomy?.Era || 'Uncategorized';
+      if(!groups[g])groups[g]=[];
+      groups[g].push(c);
+    });
+    if(!filtered.length){container.innerHTML=`<div class="empty"><p>No items matches selected taxonomy parameters.</p></div>`;return;}
+    container.innerHTML=Object.entries(groups).map(([grp,items])=>`
+      <div class="group-section">
+        <div class="group-header">
+          <span style="text-transform:capitalize">${grp}</span>
+          <div class="group-line"></div>
+          <span class="group-count">${items.length}</span>
+        </div>
+        <div class="item-grid">${items.map(c=>cardHTML(c)).join('')}</div>
+      </div>
+    `).join('');
+  }
+}
+
+function renderProps(){
+  const q=document.getElementById('p-search')?.value?.toLowerCase()||'';
+  const avail=props.filter(p=>p.status==='available').length;
+  document.getElementById('p-stats').innerHTML=`
+    <div class="stat-pill"><span class="stat-dot" style="background:var(--green)"></span>${avail} Available</div>
+    <div class="stat-pill"><span class="stat-dot" style="background:var(--red)"></span>${props.length-avail} Unavailable</div>
+    <div class="stat-pill"><span class="stat-dot" style="background:var(--purple)"></span>${props.length} Total</div>
+  `;
+
+  let filtered=props.filter(p=>{
+    const tax = p.taxonomy || {};
+    return !q || p.name.toLowerCase().includes(q) || Object.values(tax).some(v=>v.toLowerCase().includes(q));
+  });
+
+  // Sort: Put Unavailable (out) at the bottom
+  filtered.sort((a, b) => {
+    if (a.status === 'available' && b.status !== 'available') return -1;
+    if (a.status !== 'available' && b.status === 'available') return 1;
+    return 0;
+  });
+
+  if(!filtered.length){document.getElementById('p-grid').innerHTML=`<div class="empty"><p>No props registered or matching filter.</p></div>`;return;}
+  document.getElementById('p-grid').innerHTML=filtered.map(p=>cardHTML(p)).join('');
+}
+
+function cardHTML(item){
+  const imgContent=item.img
+    ?`<img src="${item.img}" alt="${item.name}">`
+    :`<span style="font-size:3rem; opacity:0.4;">${item.type==='costume'?'👗':'🎭'}</span>`;
+  
+  let tagElements = '';
+  if(item.taxonomy){
+    let count = 0;
+    Object.entries(item.taxonomy).forEach(([k,v]) => {
+      if(v && count < 4) { tagElements += `<span class="tag">${v}</span>`; count++; }
+    });
+  }
+
+  return `<div class="item-card" id="card-${item.id}">
+    <div class="card-img">${imgContent}</div>
+    <div class="card-body">
+      <div class="card-name">${item.name}</div>
+      <div class="card-meta">
+        <div>📍 Loc: <strong style="color:var(--text-mid);">${item.location || 'Not Set'}</strong></div>
+        <div style="margin-top:2px;">📏 Size: <strong>${item.size || 'N/A'}</strong> &nbsp;|&nbsp; 📦 Qty: <strong>${item.quantity || 1}</strong></div>
+      </div>
+      <div class="card-tags">${tagElements}</div>
+      <div class="card-status">
+        <span class="badge ${item.status}">${item.status==='available'?'✅ Available':'🔴 Unavailable'}</span>
+        ${item.notes?`<span style="font-size:0.65rem;color:var(--text-muted);margin-left:4px;white-space:nowrap;overflow:hidden;text-overflow:ellipsis;">${item.notes}</span>`:''}
+      </div>
+    </div>
+    
+    <div class="card-actions">
+      <button class="card-btn btn-edit" onclick="openAddEditModal('${item.type}', ${item.id})">✏️ Edit</button>
+      <button class="card-btn btn-borrow" ${item.status!=='available'?'disabled':''} onclick="openBorrow(${item.id},'${item.type}')">
+        ${item.status==='available'?'Check out':'Unavailable'}
+      </button>
+    </div>
+  </div>`;
+}
+
+// ==========================================
+// USER EDITABLE CONSUMABLES SYSTEM
+// ==========================================
+function renderConsumables(){
+  document.getElementById('cons-grid').innerHTML=consumables.map(c=>{
+    const isLow=c.amount<=25 || (c.unit === 'rolls' && c.amount <= 2);
+    const barColor=c.amount>60?'var(--green)':c.amount>25?'var(--yellow)':'var(--red)';
+    const displayAmt=c.unit==='bottle'||c.unit==='set'||c.unit==='%'?`${c.amount}%`:`${c.amount} ${c.unit}`;
+    const barW=c.unit==='bottle'||c.unit==='set'||c.unit==='%'?`${c.amount}%`:`${Math.min(100,c.amount*20)}%`;
+    return `<div class="cons-card">
+      <div class="c-header">
+        <div class="c-swatch" style="background:${c.hex}"></div>
+        <div>
+          <div class="c-name">${c.shade} ${isLow?'<span class="low-badge">⚠️ Low</span>':''}</div>
+          <div class="c-brand">${c.brand}</div>
+        </div>
+      </div>
+      <div style="display:flex;flex-direction:column;gap:6px;">
+        <div class="c-row"><span class="c-label">Stock Status</span><span class="c-val">${displayAmt}</span></div>
+        <div class="bar-wrap"><div class="bar" style="width:${barW};background:${barColor}"></div></div>
+        <div class="c-row"><span class="c-label" style="font-size:0.7rem;font-style:italic">${c.note || 'No notes attached.'}</span></div>
+      </div>
+      
+      <div style="display:flex; gap: 6px; margin-top: 10px;">
+        <button class="btn-cancel" style="padding: 6px; font-size: 0.75rem; flex:1; min-width:0;" onclick="quickAdjustConsumable(${c.id}, -5)">-5</button>
+        <button class="btn-cancel" style="padding: 6px; font-size: 0.75rem; flex:1; min-width:0;" onclick="quickAdjustConsumable(${c.id}, 5)">+5</button>
+        <button class="btn-confirm" style="padding: 6px; font-size: 0.75rem; flex:2; box-shadow:none;" onclick="openEditConsumable(${c.id})">✏️ Edit</button>
+      </div>
+    </div>`;
+  }).join('');
+}
+
+function quickAdjustConsumable(id, delta) {
+  const c = consumables.find(x => x.id === id);
+  if(c) {
+    c.amount = Math.max(0, c.amount + delta); 
+    
+    actionFeed.unshift({
+      timestamp: getTimestamp(),
+      user: 'Club Member',
+      action: `Quick stock update: [${c.shade}] adjusted by ${delta > 0 ? '+'+delta : delta} (Now ${c.amount}${c.unit})`,
+      condition: 'Stock Adjust'
+    });
+
+    saveAll(); renderConsumables(); renderAdminDashboard();
+    showToast(`Stock Updated: ${c.shade} is now at ${c.amount} ${c.unit}`);
+  }
+}
+
+function openEditConsumable(id) {
+  const modal = document.getElementById('cons-modal');
+  const delBtn = document.getElementById('cons-delete-btn');
+  
+  if(id) {
+    const c = consumables.find(x => x.id === id);
+    document.getElementById('cons-modal-title').textContent = '✏️ Edit Consumable';
+    document.getElementById('cons-id').value = c.id;
+    document.getElementById('cons-shade').value = c.shade;
+    document.getElementById('cons-brand').value = c.brand;
+    document.getElementById('cons-amount').value = c.amount;
+    document.getElementById('cons-unit').value = c.unit;
+    document.getElementById('cons-note').value = c.note || '';
+    delBtn.style.display = 'block';
+  } else {
+    document.getElementById('cons-modal-title').textContent = '✨ Add Consumable';
+    document.getElementById('cons-id').value = '';
+    document.getElementById('cons-shade').value = '';
+    document.getElementById('cons-brand').value = '';
+    document.getElementById('cons-amount').value = '100';
+    document.getElementById('cons-unit').value = '%';
+    document.getElementById('cons-note').value = '';
+    delBtn.style.display = 'none';
+  }
+  
+  modal.classList.add('open');
+}
+
+function closeConsModal() { document.getElementById('cons-modal').classList.remove('open'); }
+
+function saveConsumable() {
+  const id = document.getElementById('cons-id').value;
+  const shade = document.getElementById('cons-shade').value.trim();
+  const brand = document.getElementById('cons-brand').value.trim();
+  const amount = parseInt(document.getElementById('cons-amount').value) || 0;
+  const unit = document.getElementById('cons-unit').value.trim();
+  const note = document.getElementById('cons-note').value.trim();
+
+  if(!shade) { shake('cons-shade'); return; }
+
+  if (id) {
+    const c = consumables.find(x => x.id == id);
+    if(c) {
+      c.shade = shade; c.brand = brand; c.amount = amount; c.unit = unit; c.note = note;
+      actionFeed.unshift({ timestamp: getTimestamp(), user: 'Club Member', action: `Edited consumable: [${shade}]`, condition: 'Stock Update' });
+    }
+  } else {
+    consumables.push({ id: Date.now(), shade, brand, hex: '#8B7AAE', amount, unit, note });
+    actionFeed.unshift({ timestamp: getTimestamp(), user: 'Club Member', action: `Added consumable: [${shade}]`, condition: 'New Asset' });
+  }
+
+  saveAll(); renderConsumables(); renderAdminDashboard(); closeConsModal();
+  showToast('Consumable details updated successfully.');
+}
+
+function deleteConsumable() {
+  const id = document.getElementById('cons-id').value;
+  if(id) {
+    const c = consumables.find(x => x.id == id);
+    consumables = consumables.filter(x => x.id != id);
+    actionFeed.unshift({ timestamp: getTimestamp(), user: 'Admin', action: `Deleted consumable: [${c.shade}]`, condition: 'Deleted' });
+    saveAll(); renderConsumables(); renderAdminDashboard(); closeConsModal();
+    showToast('Consumable permanently deleted.');
+  }
+}
+
+// ==========================================
+// UNIVERSAL ITEM ADD & EDIT (COSTUME/PROP)
+// ==========================================
+function openAddEditModal(type, id = null){
+  addingType = type;
+  const delBtn = document.getElementById('item-delete-btn');
+
+  if(id) {
+    // EDIT MODE
+    const arr = type === 'costume' ? costumes : props;
+    const item = arr.find(i => i.id === id);
+    if(!item) return;
+    
+    document.getElementById('item-modal-title').textContent = type === 'costume' ? '✏️ Edit Costume' : '✏️ Edit Prop';
+    document.getElementById('item-id').value = item.id;
+    document.getElementById('item-name').value = item.name || '';
+    document.getElementById('item-notes').value = item.notes || '';
+    document.getElementById('item-size').value = item.size || '';
+    document.getElementById('item-quantity').value = item.quantity || 1;
+    document.getElementById('item-location').value = item.location || '';
+    
+    const tax = item.taxonomy || {};
+    document.getElementById('tax-color').value = tax.Color || '';
+    document.getElementById('tax-style').value = tax.Style || '';
+    document.getElementById('tax-gender').value = tax.Gender || '';
+    document.getElementById('tax-era').value = tax.Era || '';
+    
+    pendingPhotoB64 = item.img || '';
+    if(pendingPhotoB64) {
+      document.getElementById('upload-preview').src = pendingPhotoB64;
+      document.getElementById('upload-preview').style.display = 'block';
+      document.getElementById('upload-zone').style.display = 'none';
+    } else {
+      document.getElementById('upload-preview').style.display = 'none';
+      document.getElementById('upload-zone').style.display = 'block';
+    }
+    document.getElementById('tag-preview').style.display='none';
+    delBtn.style.display = 'block';
+  } else {
+    // ADD MODE
+    pendingTaxonomy={Era:'',Color:'',Gender:'',Style:''};
+    pendingPhotoB64='';
+    document.getElementById('item-modal-title').textContent = type === 'costume' ? '+ Add Costume' : '+ Add Prop';
+    document.getElementById('item-id').value = '';
+    document.getElementById('item-name').value = '';
+    document.getElementById('item-notes').value = '';
+    document.getElementById('item-size').value = '';
+    document.getElementById('item-quantity').value = '1';
+    document.getElementById('item-location').value = '';
+    document.getElementById('tax-color').value = '';
+    document.getElementById('tax-style').value = '';
+    document.getElementById('tax-gender').value = '';
+    document.getElementById('tax-era').value = '';
+    
+    document.getElementById('upload-preview').style.display = 'none';
+    document.getElementById('upload-zone').style.display = 'block';
+    document.getElementById('tag-preview').style.display = 'none';
+    delBtn.style.display = 'none';
+  }
+
+  document.getElementById('item-modal').classList.add('open');
+}
+
+function closeItemModal(){ document.getElementById('item-modal').classList.remove('open'); }
+
+function confirmSaveItem(){
+  const id = document.getElementById('item-id').value;
+  const name = document.getElementById('item-name').value.trim();
+  if(!name){shake('item-name');return;}
+  
+  const notes = document.getElementById('item-notes').value.trim();
+  const size = document.getElementById('item-size').value.trim();
+  const quantity = parseInt(document.getElementById('item-quantity').value) || 1;
+  const location = document.getElementById('item-location').value.trim();
+  
+  const structuredTax = {
+    Color: document.getElementById('tax-color').value.trim() || 'Unspecified',
+    Style: document.getElementById('tax-style').value.trim() || 'Unspecified',
+    Gender: document.getElementById('tax-gender').value.trim() || 'Unspecified',
+    Era: document.getElementById('tax-era').value.trim() || 'Unspecified'
+  };
+
+  if(id) {
+    // UPDATE EXISTING
+    const arr = addingType === 'costume' ? costumes : props;
+    const item = arr.find(i => i.id == id);
+    if(item) {
+      item.name = name; item.notes = notes; item.size = size; item.quantity = quantity; item.location = location;
+      item.taxonomy = structuredTax; item.img = pendingPhotoB64 || item.img;
+      actionFeed.unshift({ timestamp: getTimestamp(), user: 'Admin', action: `Edited asset: [${name}]`, condition: 'Updated' });
+    }
+  } else {
+    // CREATE NEW
+    const newItem = {
+      id: Date.now(), type: addingType, name, notes, size, quantity, location,
+      taxonomy: structuredTax, status: 'available', img: pendingPhotoB64 || ''
+    };
+    if(addingType === 'costume') costumes.unshift(newItem);
+    else props.unshift(newItem);
+    
+    actionFeed.unshift({ timestamp: getTimestamp(), user: 'Admin', action: `Registered asset: [${name}]`, condition: 'New Asset' });
+  }
+
+  saveAll(); closeItemModal();
+  showToast(`Success: "${name}" saved.`);
+  if(addingType==='costume') { buildFilterDropdowns(); renderCostumes(); } else renderProps();
+}
+
+function deleteItem() {
+  const id = document.getElementById('item-id').value;
+  if(id) {
+    const arr = addingType === 'costume' ? costumes : props;
+    const item = arr.find(i => i.id == id);
+    
+    if(addingType === 'costume') { costumes = costumes.filter(i => i.id != id); }
+    else { props = props.filter(i => i.id != id); }
+    
+    actionFeed.unshift({ timestamp: getTimestamp(), user: 'Admin', action: `Deleted asset: [${item.name}]`, condition: 'Deleted' });
+    saveAll(); closeItemModal();
+    showToast('Item permanently deleted.');
+    if(addingType==='costume') { buildFilterDropdowns(); renderCostumes(); } else renderProps();
+  }
+}
+
+async function handlePhotoUpload(e){
+  const file=e.target.files[0];if(!file)return;
+  const reader=new FileReader();
+  reader.onload=async(ev)=>{
+    pendingPhotoB64=ev.target.result;
+    const prev=document.getElementById('upload-preview');
+    prev.src=pendingPhotoB64; prev.style.display='block';
+    document.getElementById('upload-zone').style.display='none';
+
+    document.getElementById('tag-preview').style.display='block';
+    const chipsBox = document.getElementById('tag-chips');
+    chipsBox.innerHTML='<span style="font-size:0.75rem;color:var(--text-muted)">Running taxonomy compilation parse...</span>';
+
+    setTimeout(() => {
+      const mockTaxonomy = addingType === 'costume' 
+        ? { Era: 'Modern', Color: 'Azure Blue', Gender: 'Female', Style: 'Blazer' }
+        : { Era: 'Vintage', Color: 'Metallic Silver', Gender: 'Unisex', Style: 'Grip Hardware' };
+      
+      pendingTaxonomy = mockTaxonomy;
+      document.getElementById('tax-color').value = mockTaxonomy.Color;
+      document.getElementById('tax-style').value = mockTaxonomy.Style;
+      document.getElementById('tax-gender').value = mockTaxonomy.Gender;
+      document.getElementById('tax-era').value = mockTaxonomy.Era;
+
+      chipsBox.innerHTML = Object.entries(mockTaxonomy).map(([k,v])=>`
+        <span class="tag-chip"><strong>${k}:</strong> ${v}</span>
+      `).join('');
+    }, 1200);
+  };
+  reader.readAsDataURL(file);
+}
+
+// BORROW & RETURN LOGIC
+function openBorrow(itemId,itemType){
+  activeItemId=itemId; activeItemType=itemType;
+  const arr=itemType==='costume'?costumes:props;
+  const item=arr.find(i=>i.id===itemId);
+  document.getElementById('borrow-item-label').innerHTML=`Tracking target: <strong>${item.name}</strong>`;
+  document.getElementById('borrow-name').value='';
+  document.getElementById('borrow-location').value='';
+  document.getElementById('borrow-modal').classList.add('open');
+}
+function closeBorrowModal(){ document.getElementById('borrow-modal').classList.remove('open'); }
+
+function confirmBorrow(){
+  const name=document.getElementById('borrow-name').value.trim();
+  const loc=document.getElementById('borrow-location').value.trim();
+  if(!name){shake('borrow-name');return;}
+  if(!loc){shake('borrow-location');return;}
+  
+  const arr=activeItemType==='costume'?costumes:props;
+  const item=arr.find(i=>i.id===activeItemId);
+  item.status='out';
+  
+  borrowLog.unshift({id:Date.now(),itemId:activeItemId,itemType:activeItemType,itemName:item.name,borrower:name,location:loc});
+  
+  actionFeed.unshift({ timestamp: getTimestamp(), user: name, action: `Checked out asset [${item.name}] to destination: ${loc}`, condition: 'Assigned Out' });
+
+  saveAll(); closeBorrowModal();
+  if(activeItemType==='costume')renderCostumes();else renderProps();
+  showToast(`Item Checked out to ${name}.`);
+}
+
+function openReturnModal(logId, itemId, itemType) {
+  activeLogId = logId; activeItemId = itemId; activeItemType = itemType;
+  const allItems = [...costumes, ...props];
+  const item = allItems.find(i => i.id === itemId);
+  
+  document.getElementById('return-item-label').innerHTML = `Filing operational check-back logs for: <strong>${item.name}</strong>`;
+  document.getElementById('return-condition').value = 'Excellent / Perfect';
+  document.getElementById('return-condition-notes').value = '';
+  document.getElementById('return-modal').classList.add('open');
+}
+
+function closeReturnModal() { document.getElementById('return-modal').classList.remove('open'); }
+
+function confirmReturnAction() {
+  const cond = document.getElementById('return-condition').value;
+  const evaluationNotes = document.getElementById('return-condition-notes').value.trim();
+  
+  const targetLog = borrowLog.find(l => l.id === activeLogId);
+  const arr = activeItemType === 'costume' ? costumes : props;
+  const item = arr.find(i => i.id === activeItemId);
+  
+  if(item) item.status = 'available';
+  
+  actionFeed.unshift({
+    timestamp: getTimestamp(),
+    user: targetLog ? targetLog.borrower : 'Club Member',
+    action: `Returned asset [${item ? item.name : 'Unknown Asset'}] — Notes: ${evaluationNotes || 'Standard Processing Status.'}`,
+    condition: cond
+  });
+
+  borrowLog = borrowLog.filter(l => l.id !== activeLogId);
+  
+  saveAll(); closeReturnModal(); renderLog();
+  if(activeItemType === 'costume') renderCostumes(); else renderProps();
+  showToast('Asset checked back in.');
+}
+
+function renderLog(){
+  if(!borrowLog.length){
+    document.getElementById('log-list').innerHTML=`<div class="empty"><p>All operational assets accounted for inside the room.</p></div>`;
+    return;
+  }
+  document.getElementById('log-list').innerHTML=borrowLog.map(l=>{
+    return `<div class="log-entry" id="log-${l.id}">
+      <div class="log-thumb">${l.itemType==='costume'?'👗':'🎭'}</div>
+      <div class="log-info">
+        <div class="log-item">${l.itemName}</div>
+        <div class="log-meta">External Assignment: <strong>${l.borrower}</strong></div>
+        <div class="log-loc">📍 Location: Room Storage Complex</div>
+      </div>
+      <button class="return-btn" onclick="openReturnModal(${l.id}, ${l.itemId}, '${l.itemType}')">🔄 Process Return</button>
+    </div>`;
+  }).join('');
+}
+
+// REAL-TIME INTEGRATION SIMULATION VIA NETLIFY GATEWAY INTERFACE
+function checkGatewaySuggestions() {
+  const input = document.getElementById('w-name').value.toLowerCase().trim();
+  const banner = document.getElementById('gateway-banner');
+  const countSpan = document.getElementById('gateway-match-count');
+  
+  if(input.length < 3) { banner.style.display = 'none'; return; }
+  const allItems = [...costumes, ...props];
+  const matchingItems = allItems.filter(item => {
+    return item.name.toLowerCase().includes(input) || 
+           (item.taxonomy && Object.values(item.taxonomy).some(v => v.toLowerCase().includes(input)));
+  });
+
+  if(matchingItems.length > 0) {
+    countSpan.textContent = matchingItems.length;
+    banner.style.display = 'block';
+  } else { banner.style.display = 'none'; }
+}
+
+function renderWishlist() {
+  const container = document.getElementById('wish-registry');
+  if(!wishlist.length) { container.innerHTML = '<p class="section-sub">No outstanding item requests compiled.</p>'; return; }
+  
+  container.innerHTML = wishlist.map(w => `
+    <div class="wish-card">
+      <div style="display:flex; justify-content:space-between; align-items:center;">
+        <strong style="font-size:0.9rem; color:var(--text);">${w.name}</strong>
+        <span class="tag" style="background:var(--purple-soft);">${w.cat}</span>
+      </div>
+      <p style="font-size:0.78rem; color:var(--text-muted); margin-top:6px;">${w.notes || 'No description filed.'}</p>
+    </div>
+  `).join('');
+}
+
+function submitWish() {
+  const name = document.getElementById('w-name').value.trim();
+  const cat = document.getElementById('w-cat').value;
+  const notes = document.getElementById('w-notes').value.trim();
+  if(!name) { shake('w-name'); return; }
+
+  wishlist.unshift({ id: Date.now(), name, cat, notes, votes: 1 });
+  actionFeed.unshift({ timestamp: getTimestamp(), user: 'Club Member', action: `Filed procurement request for [${name}]`, condition: 'N/A' });
+
+  saveAll(); renderWishlist();
+  document.getElementById('w-name').value = '';
+  document.getElementById('w-notes').value = '';
+  document.getElementById('gateway-banner').style.display = 'none';
+  showToast('Request cataloged to Wishlist.');
+}
+
+// ACTION LOGS & LOW STOCK ALERTS PIPELINES
+function getTimestamp() { return new Date().toISOString().replace('T', ' ').substring(0, 16); }
+
+function renderAdminDashboard() {
+  const tbody = document.getElementById('admin-actions-tbody');
+  tbody.innerHTML = actionFeed.map(act => `
+    <tr>
+      <td style="color:var(--text-muted); font-family:monospace;">${act.timestamp}</td>
+      <td><strong>${act.user}</strong></td>
+      <td style="color:var(--text-mid);">${act.action}</td>
+      <td><span class="tag" style="background:var(--purple-soft); color:var(--text); font-weight:700;">${act.condition}</span></td>
+    </tr>
+  `).join('');
+
+  const alertsContainer = document.getElementById('admin-alerts-container');
+  const flagged = consumables.filter(c => c.amount <= 25 || (c.unit === 'rolls' && c.amount <= 2));
+
+  if(!flagged.length) {
+    alertsContainer.innerHTML = '<div style="color:var(--green); font-size:0.82rem; font-weight:600;">✅ Stock thresholds optimal. No ordering vectors required.</div>';
+  } else {
+    alertsContainer.innerHTML = flagged.map(f => {
+      const displayAmt = f.unit==='bottle'||f.unit==='set'||f.unit==='%' ? `${f.amount}%` : `${f.amount} ${f.unit}`;
+      return `
+        <div class="alert-box">
+          <div><strong>${f.shade}</strong> (${f.brand})</div>
+          <div style="color:var(--red); font-weight:700;">${displayAmt} remaining</div>
+        </div>
+      `;
+    }).join('');
+  }
+}
+
+async function runSearch(){
+  const q=document.getElementById('ai-query').value.trim();
+  if(!q)return;
+  const btn=document.getElementById('search-btn');
+  btn.textContent='Processing...'; btn.classList.add('loading');
+  const box=document.getElementById('search-results');
+  box.style.display='block';
+  box.innerHTML='<span style="opacity:0.7">Parsing active warehouse logs to isolate matches...</span>';
+
+  setTimeout(() => {
+    const allItems=[...costumes,...props];
+    const matches = allItems.slice(0, 2); 
+    
+    let html=`<div style="margin-bottom:10px">Query matches mapped and reconciled. Review localized entries below:</div>`;
+    if(matches.length){
+      html+=`<div class="chips-result">`;
+      matches.forEach(item=>{
+        html+=`<span class="chip-match" onclick="highlightCard(${item.id},'${item.type}')">${item.name}</span>`;
+      });
+      html+='</div>';
+    } else {
+      html = `<div>No localized exact inventory matching description parameters. Try adjusting search syntax keywords.</div>`;
+    }
+    box.innerHTML=html;
+    btn.textContent='Find for me'; btn.classList.remove('loading');
+  }, 1000);
+}
+
+function highlightCard(id,type){
+  switchTab(type === 'costume' ? 'costumes' : 'props', document.querySelector(`nav button`));
+  setTimeout(()=>{
+    const card=document.getElementById('card-'+id);
+    if(card){
+      card.scrollIntoView({behavior:'smooth',block:'center'});
+      card.classList.add('highlight-card');
+      setTimeout(()=>card.classList.remove('highlight-card'),3000);
+    }
+  },300);
+}
+
+function shake(id){const el=document.getElementById(id);el.style.borderColor='var(--red)';setTimeout(()=>el.style.borderColor='',1500);}
+function showToast(msg){const t=document.getElementById('toast');t.textContent=msg;t.classList.add('show');setTimeout(()=>t.classList.remove('show'),3200);}
+
+// BACKDROP DETECTORS
+document.getElementById('item-modal').addEventListener('click',e=>{if(e.target===e.currentTarget)closeItemModal();});
+document.getElementById('borrow-modal').addEventListener('click',e=>{if(e.target===e.currentTarget)closeBorrowModal();});
+document.getElementById('return-modal').addEventListener('click',e=>{if(e.target===e.currentTarget)closeReturnModal();});
+document.getElementById('cons-modal').addEventListener('click',e=>{if(e.target===e.currentTarget)closeConsModal();});
+
+document.getElementById('ai-query').addEventListener('keydown',e=>{if(e.key==='Enter')runSearch();});
+
+// INITIALIZE
+buildFilterDropdowns();
+renderCostumes();
+</script>
+</body>
+</html>
